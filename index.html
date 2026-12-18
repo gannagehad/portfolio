@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ganna Gehad — UI/UX Designer | Computer Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Ganna Gehad, UI/UX Designer and Computer Engineer in Zagazig, Egypt. UX research, user flows, wireframes and high-fidelity interfaces, with published case studies on Behance."
+    />
+    <meta name="author" content="Ganna Gehad" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F1E7" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%235F6C3B'/%3E%3Ctext%20x='32'%20y='46'%20text-anchor='middle'%20font-family='Helvetica,Arial,sans-serif'%20font-size='38'%20font-weight='700'%20fill='%23F6F1E7'%3EG%3C/text%3E%3C/svg%3E"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ganna Gehad" />
+    <meta property="og:title" content="Ganna Gehad — UI/UX Designer | Computer Engineer" />
+    <meta
+      property="og:description"
+      content="UI/UX Designer and Computer Engineer in Zagazig, Egypt. UX research, user flows, wireframes and high-fidelity interfaces, with published case studies on Behance."
+    />
+    <meta property="og:url" content="https://gannagehad.github.io/ganna-portfolio/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ganna Gehad — UI/UX Designer | Computer Engineer" />
+    <meta
+      name="twitter:description"
+      content="UI/UX Designer and Computer Engineer in Zagazig, Egypt, with published case studies on Behance."
+    />
+    <script>
+      (function () {
+        try {
+          var lang = localStorage.getItem('gg-lang') || 'en';
+          var theme = localStorage.getItem('gg-theme');
+          if (!theme) {
+            theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('lang', lang);
+          document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
