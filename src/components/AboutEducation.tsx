@@ -213,7 +213,7 @@ export function AboutEducation({ lang, preset, onOpenCert }: AboutEducationProps
                 >
                   <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[18px] bg-[var(--recessed)]">
                     <img
-                      src="/images/certificate.webp"
+                      src={`${import.meta.env.BASE_URL}images/certificate.webp`}
                       alt="Route IT Training Center UI/UX Design Diploma Certificate"
                       className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                     />

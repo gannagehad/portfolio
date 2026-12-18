@@ -269,7 +269,7 @@ export function HeroSection({ lang, preset }: HeroSectionProps) {
                 className="aspect-square h-full w-full rounded-full border-2 border-[#fbf8f0]/65 bg-[#2c231b]/30 ring-[6px] ring-[#fbf8f0]/15 shadow-[0_32px_68px_-20px_rgba(33,27,21,0.58)]"
               >
                 <img
-                  src="/images/portrait.webp"
+                  src={`${import.meta.env.BASE_URL}images/portrait.webp`}
                   alt={
                     lang === 'ar'
                       ? 'صورة جنة جهاد، مصممة UI/UX ومهندسة حاسبات'

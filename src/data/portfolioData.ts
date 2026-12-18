@@ -63,11 +63,13 @@ export interface ProcessStep {
   detail: Record<Lang, string>;
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 export const LINKS = {
   email: 'eng.gannagehad@gmail.com',
   linkedin: 'https://www.linkedin.com/in/gannagehad',
   behance: 'https://www.behance.net/gannagehad',
-  cv: '/cv.pdf',
+  cv: `${BASE}cv.pdf`,
   formEndpoint: 'https://formsubmit.co/ajax/eng.gannagehad@gmail.com',
 };
 
@@ -76,7 +78,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'wajba',
     num: '01',
     name: 'WAJBA',
-    image: '/images/proj-wajba.webp',
+    image: `${BASE}images/proj-wajba.webp`,
     url: 'https://www.behance.net/gallery/260098213/WAJBA-Food-Delivery-App-UIUX',
     category: { en: 'Food Delivery App', ar: 'تطبيق توصيل أكل' },
     badge: { en: 'Case study', ar: 'دراسة حالة' },
@@ -101,7 +103,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'mindly',
     num: '02',
     name: 'Mindly Toys',
-    image: '/images/proj-mindly.webp',
+    image: `${BASE}images/proj-mindly.webp`,
     url: 'https://www.behance.net/gallery/259420045/Mindly-Toys-UIUX-Case-Study',
     category: { en: 'Educational Games Platform', ar: 'منصة ألعاب تعليمية' },
     badge: { en: 'Case study', ar: 'دراسة حالة' },
@@ -122,7 +124,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'walleva',
     num: '03',
     name: 'Walleva',
-    image: '/images/proj-walleva.webp',
+    image: `${BASE}images/proj-walleva.webp`,
     url: 'https://www.behance.net/gallery/255627745/Walleva-_-Digital-Wallet',
     category: { en: 'Digital Wallet App', ar: 'تطبيق محفظة رقمية' },
     badge: { en: 'Case study', ar: 'دراسة حالة' },

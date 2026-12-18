@@ -72,7 +72,7 @@ export function Navbar({ lang, theme, onToggleLang, onToggleTheme }: NavbarProps
           className="order-1 flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-[17px] font-semibold tracking-tight text-[var(--ink)]"
         >
           <img
-            src={theme === 'dark' ? '/images/mark-dark.webp' : '/images/mark-light.webp'}
+            src={`${import.meta.env.BASE_URL}images/${theme === 'dark' ? 'mark-dark.webp' : 'mark-light.webp'}`}
             alt=""
             width={28}
             height={28}

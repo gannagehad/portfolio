@@ -70,7 +70,7 @@ export function LightboxModals({ lang, certOpen, onCloseCert, project, onClosePr
               </div>
               <div className="overflow-hidden rounded-[18px] bg-[var(--recessed)]">
                 <img
-                  src="/images/certificate.webp"
+                  src={`${import.meta.env.BASE_URL}images/certificate.webp`}
                   alt="Route IT Training Center Certificate"
                   className="max-h-[72vh] w-full object-contain"
                 />
