@@ -130,48 +130,49 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
           </p>
         </Reveal>
 
-        <div className="grid items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-          <div>
-            <SplitHeading
-              key={`contact-h2-${lang}-${preset}`}
-              prefix={UI_COPY.contact.hPrefix[lang]}
-              accent={UI_COPY.contact.hAccent[lang]}
-              preset={preset}
-              className="font-display text-balance text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-tight tracking-tight text-[var(--ink)]"
-            />
+        <SplitHeading
+          key={`contact-h2-${lang}-${preset}`}
+          prefix={UI_COPY.contact.hPrefix[lang]}
+          accent={UI_COPY.contact.hAccent[lang]}
+          preset={preset}
+          className="max-w-[22ch] font-display text-balance text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-tight tracking-tight text-[var(--ink)]"
+        />
 
-            <Reveal preset={preset} delay={0.14}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${LINKS.email}`}
-                  className="inline-flex items-center gap-2.5 font-display text-lg font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-8 transition-colors hover:decoration-[var(--accent)] sm:text-xl md:text-2xl"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <Mail className="h-4.5 w-4.5" />
-                  </span>
-                  <span className="break-all">{LINKS.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label={lang === 'ar' ? 'نسخ الإيميل' : 'Copy email'}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
-                      <span className="text-[var(--accent)]">{lang === 'ar' ? 'تم النسخ' : 'Copied'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>{lang === 'ar' ? 'نسخ' : 'Copy'}</span>
-                    </>
-                  )}
-                </button>
-              </div>
+        <Reveal preset={preset} delay={0.12}>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${LINKS.email}`}
+              className="inline-flex items-center gap-2.5 font-display text-lg font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-8 transition-colors hover:decoration-[var(--accent)] sm:text-xl md:text-2xl"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                <Mail className="h-4.5 w-4.5" />
+              </span>
+              <span className="break-all">{LINKS.email}</span>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label={lang === 'ar' ? 'نسخ الإيميل' : 'Copy email'}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+                  <span className="text-[var(--accent)]">{lang === 'ar' ? 'تم النسخ' : 'Copied'}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>{lang === 'ar' ? 'نسخ' : 'Copy'}</span>
+                </>
+              )}
+            </button>
+          </div>
+        </Reveal>
 
-              <div className="mt-9 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+          <Reveal preset={preset} delay={0.16} className="flex h-full flex-col">
+            <div className="grid flex-1 gap-4 sm:grid-cols-2">
                 <a
                   href={LINKS.linkedin}
                   target="_blank"
@@ -274,7 +275,7 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
                   </div>
                 </a>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--recessed)]/55 px-5 py-4 sm:col-span-2">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--recessed)]/55 px-5 py-4 sm:col-span-2">
                   <div className="flex items-center gap-3.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--accent)] shadow-[var(--shadow-soft)]">
                       <MapPin className="h-4.5 w-4.5" />
@@ -292,22 +293,21 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
                     {lang === 'ar' ? 'متاحة للعمل عن بُعد' : 'Open to remote work'}
                   </span>
                 </div>
-              </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
 
-          <Reveal preset={preset} delay={0.18}>
+          <Reveal preset={preset} delay={0.2} className="h-full">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-7 shadow-[var(--shadow-soft)] md:p-9"
+              className="flex h-full flex-col rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-7 shadow-[var(--shadow-soft)] md:p-9"
             >
               <h3 className="font-display text-2xl font-semibold text-[var(--ink)]">
                 {UI_COPY.contact.formTitle[lang]}
               </h3>
               <p className="mt-1.5 text-sm text-[var(--ink-muted)]">{UI_COPY.contact.formNote[lang]}</p>
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-6 flex flex-1 flex-col gap-4">
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-medium text-[var(--ink-soft)]">
                     {UI_COPY.contact.name[lang]}
@@ -334,7 +334,7 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
                   />
                 </label>
 
-                <label className="block">
+                <label className="flex flex-1 flex-col">
                   <span className="mb-1.5 block text-xs font-medium text-[var(--ink-soft)]">
                     {UI_COPY.contact.msg[lang]}
                   </span>
@@ -342,7 +342,7 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full resize-none rounded-xl border border-[var(--line)] bg-[var(--ground)] px-4 py-3 text-sm text-[var(--ink)] outline-none transition-colors focus:border-[var(--accent)]"
+                    className="min-h-[120px] w-full flex-1 resize-none rounded-xl border border-[var(--line)] bg-[var(--ground)] px-4 py-3 text-sm text-[var(--ink)] outline-none transition-colors focus:border-[var(--accent)]"
                   />
                 </label>
               </div>
