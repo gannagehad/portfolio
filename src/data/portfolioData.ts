@@ -69,6 +69,8 @@ export const LINKS = {
   email: 'eng.gannagehad@gmail.com',
   linkedin: 'https://www.linkedin.com/in/gannagehad',
   behance: 'https://www.behance.net/gannagehad',
+  kafiil: 'https://kafiil.com/u/ganna_gehad',
+  khamsat: 'https://khamsat.com/user/gannagehad',
   cv: `${BASE}cv.pdf`,
   formEndpoint: 'https://formsubmit.co/ajax/eng.gannagehad@gmail.com',
 };

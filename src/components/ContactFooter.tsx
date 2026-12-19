@@ -19,6 +19,42 @@ function BehanceIcon({ className }: { className?: string }) {
   );
 }
 
+function KafiilIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <text
+        x="12"
+        y="17"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="16"
+        fontWeight="700"
+        fontFamily="system-ui, sans-serif"
+      >
+        K
+      </text>
+    </svg>
+  );
+}
+
+function KhamsatIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <text
+        x="12"
+        y="17.5"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="17"
+        fontWeight="700"
+        fontFamily="system-ui, sans-serif"
+      >
+        5
+      </text>
+    </svg>
+  );
+}
+
 interface ContactFooterProps {
   lang: Lang;
   preset: MotionPreset;
@@ -182,6 +218,62 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
                   </div>
                 </a>
 
+                <div className="pt-2 sm:col-span-2">
+                  <p className="text-xs font-medium tracking-wide text-[var(--ink-muted)]">
+                    {lang === 'ar' ? 'منصات العمل الحر' : 'Freelance platforms'}
+                  </p>
+                </div>
+
+                <a
+                  href={LINKS.kafiil}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/70"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-[var(--ground)]">
+                      <KafiilIcon className="h-5 w-5" />
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] rtl:group-hover:-translate-x-0.5" />
+                  </div>
+                  <div className="mt-5">
+                    <p className="font-display text-base font-semibold text-[var(--ink)]">
+                      {lang === 'ar' ? 'كفيل · Kafiil' : 'Kafiil'}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                      {lang === 'ar' ? 'خدمات ومشاريع تصميم مستقلة' : 'Freelance design services'}
+                    </p>
+                    <p className="mt-2.5 truncate text-xs font-medium text-[var(--accent)]">
+                      kafiil.com/u/ganna_gehad
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href={LINKS.khamsat}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/70"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-[var(--ground)]">
+                      <KhamsatIcon className="h-5 w-5" />
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] rtl:group-hover:-translate-x-0.5" />
+                  </div>
+                  <div className="mt-5">
+                    <p className="font-display text-base font-semibold text-[var(--ink)]">
+                      {lang === 'ar' ? 'خمسات · Khamsat' : 'Khamsat'}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                      {lang === 'ar' ? 'خدمات UI/UX مصغّرة' : 'UI/UX freelance gigs'}
+                    </p>
+                    <p className="mt-2.5 truncate text-xs font-medium text-[var(--accent)]">
+                      khamsat.com/user/gannagehad
+                    </p>
+                  </div>
+                </a>
+
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--recessed)]/55 px-5 py-4 sm:col-span-2">
                   <div className="flex items-center gap-3.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--accent)] shadow-[var(--shadow-soft)]">
@@ -324,6 +416,24 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
                 >
                   <BehanceIcon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                   <span>behance.net/gannagehad</span>
+                </a>
+                <a
+                  href={LINKS.kafiil}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--accent)]"
+                >
+                  <KafiilIcon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <span>{lang === 'ar' ? 'كفيل (Kafiil)' : 'kafiil.com/u/ganna_gehad'}</span>
+                </a>
+                <a
+                  href={LINKS.khamsat}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--accent)]"
+                >
+                  <KhamsatIcon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <span>{lang === 'ar' ? 'خمسات (Khamsat)' : 'khamsat.com/user/gannagehad'}</span>
                 </a>
                 <span className="inline-flex items-center gap-2.5">
                   <MapPin className="h-4 w-4 shrink-0 text-[var(--accent)]" />
