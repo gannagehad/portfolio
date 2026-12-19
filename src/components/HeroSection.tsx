@@ -8,6 +8,8 @@ import { HeroFlightPath } from './EditorialIllustrations';
 interface HeroSectionProps {
   lang: Lang;
   preset: MotionPreset;
+  replayKey?: number;
+  onOpenCv: () => void;
 }
 
 function RollingCounter({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
@@ -37,7 +39,7 @@ function RollingCounter({ target, suffix = '', prefix = '' }: { target: number; 
   );
 }
 
-export function HeroSection({ lang, preset }: HeroSectionProps) {
+export function HeroSection({ lang, preset, replayKey = 0, onOpenCv }: HeroSectionProps) {
   const prefersReduced = useReducedMotion();
   const cfg = getPresetConfig(preset);
   const [roleIdx, setRoleIdx] = useState(0);
@@ -181,15 +183,14 @@ export function HeroSection({ lang, preset }: HeroSectionProps) {
                 </a>
               </MagneticButton>
               <MagneticButton>
-                <a
-                  href={LINKS.cv}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={onOpenCv}
                   className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#fbf8f0]/45 bg-[#211b15]/15 px-6 py-3 text-sm font-medium text-[#fbf8f0] backdrop-blur-sm transition-colors duration-200 hover:bg-[#fbf8f0]/15"
                 >
                   <span>{UI_COPY.hero.ctaSecondary[lang]}</span>
                   <ArrowDown className="h-4 w-4" />
-                </a>
+                </button>
               </MagneticButton>
             </motion.div>
 
@@ -231,59 +232,131 @@ export function HeroSection({ lang, preset }: HeroSectionProps) {
             </motion.div>
           </motion.div>
 
-          {/* Right: Circular Floating 3D Tilt Portrait with concentric orbital rings */}
+          {/* Right: Circular Floating 3D Tilt Portrait with creative pendulum drop-in & blooming orbital rings */}
           <motion.div
             style={prefersReduced ? undefined : { y: portraitY }}
-            initial={prefersReduced ? undefined : { opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ ...cfg.transition, delay: 0.28 }}
             className="relative mx-auto flex aspect-square w-full max-w-[300px] items-center justify-center sm:max-w-[340px] lg:max-w-[370px]"
           >
-            {/* Outer spinning dashed geometric orbit ring */}
-            <svg
-              viewBox="0 0 420 420"
-              fill="none"
-              aria-hidden="true"
-              className="animate-orbit pointer-events-none absolute -inset-7 h-[calc(100%+3.5rem)] w-[calc(100%+3.5rem)] opacity-80"
+            <div
+              key={`portrait-stage-${preset}-${replayKey}`}
+              className="relative flex h-full w-full items-center justify-center"
             >
-              <circle cx="210" cy="210" r="198" stroke="#fbf8f0" strokeWidth="1.15" strokeDasharray="6 10" strokeOpacity="0.55" />
-              <circle cx="210" cy="12" r="5.5" fill="#fbf8f0" />
-              <circle cx="408" cy="210" r="4" stroke="#fbf8f0" strokeWidth="1.5" />
-            </svg>
+              {/* Double expanding landing ripple halos right as the portrait settles */}
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.72 }}
+                animate={{ opacity: [0, 0.7, 0], scale: [0.72, 1.24, 1.5] }}
+                transition={{ duration: 1.0, delay: 1.88, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#fbf8f0]/80"
+              />
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: [0, 0.45, 0], scale: [0.8, 1.15, 1.36] }}
+                transition={{ duration: 0.9, delay: 1.98, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-0 rounded-full border border-[#e9e5dc]/70"
+              />
 
-            {/* Inner counter-spinning delicate ring */}
-            <svg
-              viewBox="0 0 420 420"
-              fill="none"
-              aria-hidden="true"
-              className="animate-orbit-reverse pointer-events-none absolute -inset-3.5 h-[calc(100%+1.75rem)] w-[calc(100%+1.75rem)] opacity-60"
-            >
-              <circle cx="210" cy="210" r="202" stroke="#fbf8f0" strokeWidth="0.9" strokeOpacity="0.4" />
-              <circle cx="66" cy="352" r="4.5" fill="#e9e5dc" />
-            </svg>
-
-            <div className="animate-portrait-float h-full w-full">
-              <TiltCard
-                preset={preset}
-                spotlight={false}
-                className="aspect-square h-full w-full rounded-full border-2 border-[#fbf8f0]/65 bg-[#2c231b]/30 ring-[6px] ring-[#fbf8f0]/15 shadow-[0_32px_68px_-20px_rgba(33,27,21,0.58)]"
+              {/* Outer spinning dashed geometric orbit ring — blooms outward on landing */}
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.35, rotate: -65 }}
+                animate={{ opacity: 0.88, scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 98, damping: 14, delay: 1.95 }}
+                className="pointer-events-none absolute -inset-7 h-[calc(100%+3.5rem)] w-[calc(100%+3.5rem)]"
               >
-                <img
-                  src={`${import.meta.env.BASE_URL}images/portrait.webp`}
-                  alt={
-                    lang === 'ar'
-                      ? 'صورة جنة جهاد، مصممة UI/UX ومهندسة حاسبات'
-                      : 'Portrait of Ganna Gehad, UI/UX Designer and Computer Engineer'
-                  }
-                  width={720}
-                  height={720}
-                  className="h-full w-full rounded-full object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-full bg-gradient-to-t from-[#211b15]/35 to-transparent"
-                />
-              </TiltCard>
+                <svg
+                  viewBox="0 0 420 420"
+                  fill="none"
+                  className="animate-orbit h-full w-full"
+                >
+                  <circle cx="210" cy="210" r="198" stroke="#fbf8f0" strokeWidth="1.15" strokeDasharray="6 10" strokeOpacity="0.55" />
+                  <circle cx="210" cy="12" r="5.5" fill="#fbf8f0" />
+                  <circle cx="408" cy="210" r="4" stroke="#fbf8f0" strokeWidth="1.5" />
+                </svg>
+              </motion.div>
+
+              {/* Inner counter-spinning delicate ring — blooms just before outer ring */}
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.42, rotate: 52 }}
+                animate={{ opacity: 0.68, scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 112, damping: 15, delay: 1.84 }}
+                className="pointer-events-none absolute -inset-3.5 h-[calc(100%+1.75rem)] w-[calc(100%+1.75rem)]"
+              >
+                <svg
+                  viewBox="0 0 420 420"
+                  fill="none"
+                  className="animate-orbit-reverse h-full w-full"
+                >
+                  <circle cx="210" cy="210" r="202" stroke="#fbf8f0" strokeWidth="0.9" strokeOpacity="0.4" />
+                  <circle cx="66" cy="352" r="4.5" fill="#e9e5dc" />
+                </svg>
+              </motion.div>
+
+              {/* Curved pendulum drop-in from above timed right after IntroLoader clears */}
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  y: -240,
+                  x: lang === 'ar' ? -36 : 36,
+                  rotate: lang === 'ar' ? 22 : -22,
+                  scale: 0.58,
+                }}
+                animate={{ opacity: 1, y: 0, x: 0, rotate: 0, scale: 1 }}
+                transition={{
+                  opacity: { duration: 0.35, delay: 1.48, ease: 'easeOut' },
+                  y: { type: 'spring', stiffness: 98, damping: 11, mass: 1.15, delay: 1.48 },
+                  x: { type: 'spring', stiffness: 86, damping: 12, delay: 1.48 },
+                  rotate: { type: 'spring', stiffness: 76, damping: 9.5, mass: 1.1, delay: 1.52 },
+                  scale: { type: 'spring', stiffness: 110, damping: 13, delay: 1.48 },
+                }}
+                className="h-full w-full"
+              >
+                <div className="animate-portrait-float h-full w-full">
+                  <TiltCard
+                    preset={preset}
+                    spotlight={false}
+                    className="relative aspect-square h-full w-full overflow-hidden rounded-full border-2 border-[#fbf8f0]/65 bg-[#2c231b]/30 ring-[6px] ring-[#fbf8f0]/15 shadow-[0_32px_68px_-20px_rgba(33,27,21,0.58)]"
+                  >
+                    {/* Iris aperture unmask + blur-to-sharp zoom settle */}
+                    <motion.img
+                      src={`${import.meta.env.BASE_URL}images/portrait.webp`}
+                      alt={
+                        lang === 'ar'
+                          ? 'صورة جنة جهاد، مصممة UI/UX ومهندسة حاسبات'
+                          : 'Portrait of Ganna Gehad, UI/UX Designer and Computer Engineer'
+                      }
+                      width={720}
+                      height={720}
+                      initial={{
+                        clipPath: 'circle(8% at 50% 44%)',
+                        scale: 1.38,
+                        filter: 'blur(8px)',
+                      }}
+                      animate={{
+                        clipPath: 'circle(72% at 50% 50%)',
+                        scale: 1,
+                        filter: 'blur(0px)',
+                      }}
+                      transition={{ duration: 1.05, delay: 1.58, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full w-full rounded-full object-cover object-top"
+                    />
+                    {/* Diagonal glass sheen sweep once the portrait locks in */}
+                    <motion.div
+                      aria-hidden="true"
+                      initial={{ x: '-130%', opacity: 0 }}
+                      animate={{ x: '140%', opacity: [0, 0.85, 0] }}
+                      transition={{ duration: 0.9, delay: 2.08, ease: [0.22, 1, 0.36, 1] }}
+                      className="pointer-events-none absolute inset-y-0 -left-1/4 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#fbf8f0]/55 to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-full bg-gradient-to-t from-[#211b15]/35 to-transparent"
+                    />
+                  </TiltCard>
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         </div>

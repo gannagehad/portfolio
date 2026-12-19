@@ -1,7 +1,23 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, ArrowUp, Send } from 'lucide-react';
+import { ArrowUpRight, ArrowUp, Send, MapPin, Mail, Copy, Check } from 'lucide-react';
 import { LINKS, UI_COPY, type Lang, type MotionPreset } from '../data/portfolioData';
 import { Reveal, SplitHeading, MagneticButton } from './MotionPrimitives';
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.814 20.452H3.86V9h2.954v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+function BehanceIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M9.5 11.4c.9-.5 1.4-1.3 1.4-2.4 0-2.2-1.6-3.3-4.3-3.3H1v12.6h5.9c2.9 0 4.7-1.4 4.7-3.8 0-1.6-.8-2.7-2.1-3.1zM3.8 7.9h2.5c1.2 0 1.9.5 1.9 1.5s-.7 1.5-1.9 1.5H3.8v-3zm2.8 8.2H3.8v-3.2h2.8c1.4 0 2.1.6 2.1 1.6s-.7 1.6-2.1 1.6zM19.9 6.6h-5.3v1.6h5.3V6.6zm-2.5 2.6c-2.9 0-4.9 2.1-4.9 4.9 0 3 2 4.8 5 4.8 2.2 0 3.7-1 4.4-2.7h-2.5c-.3.6-.9 1-1.9 1-1.3 0-2.2-.7-2.4-2.2h7c.1-3.6-1.7-5.8-4.7-5.8zm-2.3 3.9c.2-1.2 1-1.9 2.3-1.9 1.2 0 2 .7 2.1 1.9h-4.4z" />
+    </svg>
+  );
+}
 
 interface ContactFooterProps {
   lang: Lang;
@@ -13,6 +29,17 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err' | 'req' | 'bad'>('idle');
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(LINKS.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,41 +105,100 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
             />
 
             <Reveal preset={preset} delay={0.14}>
-              <a
-                href={`mailto:${LINKS.email}`}
-                className="mt-8 inline-block font-display text-xl font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-8 transition-colors hover:decoration-[var(--accent)] md:text-2xl"
-              >
-                {LINKS.email}
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${LINKS.email}`}
+                  className="inline-flex items-center gap-2.5 font-display text-lg font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-8 transition-colors hover:decoration-[var(--accent)] sm:text-xl md:text-2xl"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <Mail className="h-4.5 w-4.5" />
+                  </span>
+                  <span className="break-all">{LINKS.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={lang === 'ar' ? 'نسخ الإيميل' : 'Copy email'}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      <span className="text-[var(--accent)]">{lang === 'ar' ? 'تم النسخ' : 'Copied'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>{lang === 'ar' ? 'نسخ' : 'Copy'}</span>
+                    </>
+                  )}
+                </button>
+              </div>
 
-              <div className="mt-10 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+              <div className="mt-9 grid gap-4 sm:grid-cols-2">
                 <a
                   href={LINKS.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between py-4 text-sm transition-colors hover:text-[var(--accent)]"
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/70"
                 >
-                  <span className="text-[var(--ink-muted)]">LinkedIn</span>
-                  <span className="flex items-center gap-2 font-medium">
-                    linkedin.com/in/gannagehad
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-[var(--ground)]">
+                      <LinkedInIcon className="h-5 w-5" />
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] rtl:group-hover:-translate-x-0.5" />
+                  </div>
+                  <div className="mt-5">
+                    <p className="font-display text-base font-semibold text-[var(--ink)]">LinkedIn</p>
+                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                      {lang === 'ar' ? 'تواصل مهني وسيرتي الذاتية' : 'Professional profile'}
+                    </p>
+                    <p className="mt-2.5 truncate text-xs font-medium text-[var(--accent)]">
+                      in/gannagehad
+                    </p>
+                  </div>
                 </a>
+
                 <a
                   href={LINKS.behance}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between py-4 text-sm transition-colors hover:text-[var(--accent)]"
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/70"
                 >
-                  <span className="text-[var(--ink-muted)]">Behance</span>
-                  <span className="flex items-center gap-2 font-medium">
-                    behance.net/gannagehad
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-[var(--ground)]">
+                      <BehanceIcon className="h-5 w-5" />
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] rtl:group-hover:-translate-x-0.5" />
+                  </div>
+                  <div className="mt-5">
+                    <p className="font-display text-base font-semibold text-[var(--ink)]">Behance</p>
+                    <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                      {lang === 'ar' ? 'دراسات الحالة والأعمال' : 'Case studies & portfolio'}
+                    </p>
+                    <p className="mt-2.5 truncate text-xs font-medium text-[var(--accent)]">
+                      behance.net/gannagehad
+                    </p>
+                  </div>
                 </a>
-                <div className="flex items-center justify-between py-4 text-sm">
-                  <span className="text-[var(--ink-muted)]">{UI_COPY.contact.location[lang]}</span>
-                  <span className="font-medium text-[var(--ink)]">{UI_COPY.contact.locVal[lang]}</span>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--recessed)]/55 px-5 py-4 sm:col-span-2">
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] text-[var(--accent)] shadow-[var(--shadow-soft)]">
+                      <MapPin className="h-4.5 w-4.5" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] font-medium text-[var(--ink-muted)]">
+                        {UI_COPY.contact.location[lang]}
+                      </p>
+                      <p className="font-display text-sm font-semibold text-[var(--ink)]">
+                        {UI_COPY.contact.locVal[lang]}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-medium text-[var(--accent)]">
+                    {lang === 'ar' ? 'متاحة للعمل عن بُعد' : 'Open to remote work'}
+                  </span>
                 </div>
               </div>
             </Reveal>
@@ -209,19 +295,40 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
       </section>
 
       <footer className="border-t border-[var(--line)] bg-[var(--recessed)]/50">
-        <div className="mx-auto max-w-[1200px] px-5 py-14 md:px-8">
+        <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-28 sm:pb-32 md:px-8">
           <div className="grid gap-10 md:grid-cols-3">
             <div>
               <h4 className="font-display text-sm font-semibold text-[var(--ink)]">{UI_COPY.footer.reach[lang]}</h4>
-              <div className="mt-4 flex flex-col items-start gap-2 text-sm text-[var(--ink-soft)]">
-                <a href={`mailto:${LINKS.email}`} className="hover:text-[var(--accent)]">{LINKS.email}</a>
-                <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="hover:text-[var(--accent)]">
-                  linkedin.com/in/gannagehad
+              <div className="mt-4 flex flex-col items-start gap-2.5 text-sm text-[var(--ink-soft)]">
+                <a
+                  href={`mailto:${LINKS.email}`}
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--accent)]"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <span>{LINKS.email}</span>
                 </a>
-                <a href={LINKS.behance} target="_blank" rel="noreferrer" className="hover:text-[var(--accent)]">
-                  behance.net/gannagehad
+                <a
+                  href={LINKS.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--accent)]"
+                >
+                  <LinkedInIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+                  <span>linkedin.com/in/gannagehad</span>
                 </a>
-                <span>{UI_COPY.contact.locVal[lang]}</span>
+                <a
+                  href={LINKS.behance}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[var(--accent)]"
+                >
+                  <BehanceIcon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <span>behance.net/gannagehad</span>
+                </a>
+                <span className="inline-flex items-center gap-2.5">
+                  <MapPin className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                  <span>{UI_COPY.contact.locVal[lang]}</span>
+                </span>
               </div>
             </div>
 

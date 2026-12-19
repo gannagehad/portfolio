@@ -611,4 +611,5 @@ export const UI_COPY = {
       kinetic: { label: { en: 'Kinetic', ar: 'ديناميكي' }, hint: { en: 'Bold depth & parallax', ar: 'حركة أقوى وعمق واضح' } },
     },
   },
+  floatingCta: { en: "Let's Talk", ar: 'خلّينا نتكلم' },
 };
