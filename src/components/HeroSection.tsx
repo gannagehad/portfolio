@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, animate } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
-import { LINKS, UI_COPY, type Lang, type MotionPreset } from '../data/portfolioData';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { UI_COPY, type Lang, type MotionPreset } from '../data/portfolioData';
 import { SplitHeading, MagneticButton, TiltCard, getPresetConfig } from './MotionPrimitives';
 import { HeroFlightPath } from './EditorialIllustrations';
 
@@ -194,42 +194,15 @@ export function HeroSection({ lang, preset, replayKey = 0, onOpenCv }: HeroSecti
               </MagneticButton>
             </motion.div>
 
-            {/* Social icon row + scholarship note */}
-            <motion.div
+            {/* Scholarship note */}
+            <motion.p
               initial={prefersReduced ? undefined : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.65 }}
-              className="mt-7 flex flex-wrap items-center gap-5"
+              className="mt-6 text-xs text-[#fbf8f0]/75"
             >
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={LINKS.behance}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Behance"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#fbf8f0]/30 text-xs font-bold text-[#fbf8f0] transition-colors hover:bg-[#fbf8f0] hover:text-[#3a2a20]"
-                >
-                  Bē
-                </a>
-                <a
-                  href={LINKS.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#fbf8f0]/30 text-xs font-bold text-[#fbf8f0] transition-colors hover:bg-[#fbf8f0] hover:text-[#3a2a20]"
-                >
-                  in
-                </a>
-                <a
-                  href={`mailto:${LINKS.email}`}
-                  aria-label="Email"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#fbf8f0]/30 text-[#fbf8f0] transition-colors hover:bg-[#fbf8f0] hover:text-[#3a2a20]"
-                >
-                  <Mail className="h-4 w-4" />
-                </a>
-              </div>
-              <span className="text-xs text-[#fbf8f0]/75">{UI_COPY.hero.note[lang]}</span>
-            </motion.div>
+              {UI_COPY.hero.note[lang]}
+            </motion.p>
           </motion.div>
 
           {/* Right: Circular Floating 3D Tilt Portrait with creative pendulum drop-in & blooming orbital rings */}
