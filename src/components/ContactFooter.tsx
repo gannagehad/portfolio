@@ -388,7 +388,7 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
 
       <footer className="border-t border-[var(--line)] bg-[var(--recessed)]/50">
         <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-28 sm:pb-32 md:px-8">
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 md:grid-cols-2">
             <div>
               <h4 className="font-display text-sm font-semibold text-[var(--ink)]">{UI_COPY.footer.reach[lang]}</h4>
               <div className="mt-4 flex flex-col items-start gap-2.5 text-sm text-[var(--ink-soft)]">
@@ -442,21 +442,9 @@ export function ContactFooter({ lang, preset }: ContactFooterProps) {
               </div>
             </div>
 
-            <div>
-              <h4 className="font-display text-sm font-semibold text-[var(--ink)]">{UI_COPY.footer.explore[lang]}</h4>
-              <div className="mt-4 grid grid-cols-2 gap-2 text-sm text-[var(--ink-soft)]">
-                <a href="#home" className="hover:text-[var(--accent)]">{lang === 'ar' ? 'الرئيسية' : 'Home'}</a>
-                <a href="#about" className="hover:text-[var(--accent)]">{UI_COPY.nav.about[lang]}</a>
-                <a href="#education" className="hover:text-[var(--accent)]">{UI_COPY.nav.education[lang]}</a>
-                <a href="#skills" className="hover:text-[var(--accent)]">{UI_COPY.nav.skills[lang]}</a>
-                <a href="#projects" className="hover:text-[var(--accent)]">{UI_COPY.nav.projects[lang]}</a>
-                <a href="#services" className="hover:text-[var(--accent)]">{UI_COPY.nav.services[lang]}</a>
-              </div>
-            </div>
-
-            <div>
+            <div className="md:justify-self-end">
               <h4 className="font-display text-sm font-semibold text-[var(--ink)]">{UI_COPY.footer.aboutTitle[lang]}</h4>
-              <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-[var(--ink-soft)]">
+              <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-[var(--ink-soft)]">
                 {UI_COPY.footer.aboutLine[lang]}
               </p>
             </div>
