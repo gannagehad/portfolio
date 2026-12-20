@@ -456,8 +456,8 @@ export const UI_COPY = {
       ar: ['مصممة UI/UX', 'مهندسة حاسبات'],
     },
     bio: {
-      en: 'I design interfaces end to end: research and flows first, then the screens, the components and the design system a developer builds from. If you have a rough idea, I turn it into something people can use and a developer can build. Every project comes with a written case study, so you see the decisions, not just the pictures.',
-      ar: 'أصمّم الواجهة من أولها لآخرها: بحث ومسارات مستخدم الأول، وبعدها الشاشات والمكونات ونظام تصميم المطوّر يقدر يبني عليه. لو عندك فكرة مبدئية، بحوّلها لحاجة الناس تقدر تستخدمها والمطوّر يقدر يبنيها. وكل مشروع معاه دراسة حالة مكتوبة، تشوف فيها القرارات مش الصور بس.',
+      en: 'I turn rough ideas into clear, buildable interfaces—from research and user flows to high-fidelity screens and design systems.',
+      ar: 'بحوّل الأفكار المبدئية لواجهات واضحة وسهلة التنفيذ—من البحث ومسارات المستخدم لحد الشاشات النهائية ونظام التصميم.',
     },
     ctaPrimary: { en: 'View my work', ar: 'شوفي شغلي' },
     ctaSecondary: { en: 'Download CV', ar: 'حمّلي الـ CV' },
