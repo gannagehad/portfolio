@@ -193,16 +193,6 @@ export function HeroSection({ lang, preset, replayKey = 0, onOpenCv }: HeroSecti
                 </button>
               </MagneticButton>
             </motion.div>
-
-            {/* Scholarship note */}
-            <motion.p
-              initial={prefersReduced ? undefined : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
-              className="mt-6 text-xs text-[#fbf8f0]/75"
-            >
-              {UI_COPY.hero.note[lang]}
-            </motion.p>
           </motion.div>
 
           {/* Right: Circular Floating 3D Tilt Portrait with creative pendulum drop-in & blooming orbital rings */}
